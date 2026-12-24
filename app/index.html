@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stremio AirPlay</title>
+<style>
+:root{--bg:#100e0c;--panel:#1b1815;--line:#322c26;--text:#f4ede1;--soft:#b3a898;--lamp:#f7d58b;--ink:#241a06;--bad:#ff9c86;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font:16px/1.5 -apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,.name{font-family:ui-serif,"New York",Georgia,serif;font-weight:500;letter-spacing:-.01em;margin:0;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
+.wrap{width:min(1080px,100% - 40px);margin:0 auto}
+.lamp{background:var(--lamp);color:var(--ink);font-weight:600;border-radius:12px;padding:0 22px;min-height:52px;white-space:nowrap}
+.lamp:hover{background:#ffe3a6}
+.lamp:disabled{background:#3a342c;color:#a99e8e;cursor:default}
+.quiet{color:var(--soft);padding:10px 0;min-height:44px}
+.quiet:hover{color:var(--text)}
+
+/* start */
+#home{padding:clamp(56px,13vh,130px) 0 64px}
+#home h1{font-size:clamp(36px,5.6vw,60px);line-height:1.08}
+form{display:flex;gap:10px;margin:30px 0 14px;padding:8px;background:var(--panel);border:1px solid var(--line);border-radius:18px}
+form:focus-within{border-color:var(--lamp)}
+form input{flex:1;min-width:0;background:none;border:0;outline:0;padding:0 14px;font-size:18px;min-height:52px}
+form input::placeholder{color:#94897a}
+.how{color:var(--soft);margin:0;max-width:62ch}
+.how b{color:var(--text);font-weight:600}
+.bad{color:var(--bad);margin:16px 0 0;max-width:62ch}
+#shelf{margin-top:64px}
+#shelf h2{font-size:24px;margin-bottom:18px}
+#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:26px 20px}
+.card{position:relative}
+.open{display:block;width:100%;text-align:left;padding:0;border-radius:12px}
+.still{display:flex;align-items:flex-end;aspect-ratio:16/9;border-radius:12px;background:var(--panel) center/cover;overflow:hidden;border:1px solid var(--line)}
+.open:hover .still{border-color:var(--lamp)}
+.bar{height:4px;width:100%;background:#0009}
+.bar i{display:block;height:100%;background:var(--lamp)}
+.card .name{font-size:18px;line-height:1.25;margin:12px 0 2px}
+.card small{color:var(--soft);font-size:14px;font-variant-numeric:tabular-nums}
+.x{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;background:#100e0ccc;opacity:0;font-size:18px;line-height:1}
+.card:hover .x,.x:focus-visible{opacity:1}
+
+/* opening */
+#wait{min-height:100vh;display:grid;place-content:center;justify-items:center;text-align:center;gap:10px;padding:20px}
+#wait h2{font-size:30px}
+#wait p{margin:0;color:var(--soft)}
+.reel{width:180px;height:3px;border-radius:3px;background:var(--line);overflow:hidden;margin-bottom:16px}
+.reel i{display:block;width:40%;height:100%;background:var(--lamp);animation:run 1.3s ease-in-out infinite alternate}
+@keyframes run{from{transform:translateX(-20%)}to{transform:translateX(170%)}}
+
+/* watching */
+#watch{padding:14px 0 48px}
+video{display:block;width:100%;height:min(62vh,56.25vw);background:#000;border-radius:14px}
+.under{display:grid;grid-template-columns:1fr auto;gap:8px 32px;align-items:start;margin-top:22px}
+#title{font-size:clamp(26px,3.4vw,38px);line-height:1.15}
+#facts{color:var(--soft);margin:6px 0 0}
+#cast{font-size:18px;min-height:58px;padding:0 28px}
+#status{min-height:24px;margin:10px 0 0;color:var(--soft);text-align:right;font-size:15px}
+#status.on{color:var(--lamp)}
+.opts{display:flex;flex-wrap:wrap;gap:18px 32px;margin-top:28px;padding-top:22px;border-top:1px solid var(--line);align-items:end}
+.opts label,.opts legend{display:block;color:var(--soft);font-size:14px;margin-bottom:6px;padding:0}
+select{appearance:none;background:var(--panel);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 14px;max-width:340px}
+fieldset{border:0;padding:0;margin:0}
+.seg{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg button{min-height:38px;padding:0 16px;border-radius:7px;color:var(--soft)}
+.seg button[aria-pressed=true]{background:#3a332a;color:var(--text)}
+.hint{color:var(--soft);font-size:14px;margin:14px 0 0;max-width:70ch}
+@media (max-width:720px){form{flex-wrap:wrap}form input{flex-basis:100%}form .lamp{flex:1}.under{grid-template-columns:1fr}#cast{width:100%}#status{text-align:left}.x{opacity:1}}
+@media (prefers-reduced-motion:reduce){.reel i{animation:none;width:100%}}
+</style>
+</head>
+<body>
+<main id="home" class="wrap" hidden>
+  <h1>What are you watching?</h1>
+  <form id="f">
+    <input id="link" type="text" placeholder="Paste a link from Stremio" aria-label="Link from Stremio" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <button class="lamp" id="go" type="submit">Paste and open</button>
+  </form>
+  <p class="how">In Stremio, start the movie, open the <b>⋯</b> menu in the player and choose <b>Copy stream link</b>.</p>
+  <p class="bad" id="bad" role="alert" hidden></p>
+  <section id="shelf" hidden><h2>Continue watching</h2><div id="cards"></div></section>
+</main>
+
+<main id="wait" hidden>
+  <div class="reel"><i></i></div>
+  <h2 id="step" aria-live="polite">Opening the link</h2>
+  <p id="long" hidden>Big 4K files can take up to a minute.</p>
+  <button class="quiet" id="cancel">Cancel</button>
+</main>
+
+<main id="watch" class="wrap" hidden>
+  <button class="quiet" id="back">‹ Watch something else</button>
+  <video id="v" controls playsinline preload="auto"></video>
+  <div class="under">
+    <div><h1 id="title"></h1><p id="facts"></p></div>
+    <div><button class="lamp" id="cast" disabled>AirPlay to Apple TV</button><p id="status" role="status"></p></div>
+  </div>
+  <div class="opts">
+    <div id="langs" hidden><label for="lang">Language</label><select id="lang"></select></div>
+    <div id="capbox"><label for="cap">Captions</label><select id="cap"></select></div>
+    <fieldset id="sounds"><legend>Sound</legend><div class="seg">
+      <button type="button" data-s="original">Original</button><button type="button" data-s="surround">Surround 5.1</button><button type="button" data-s="stereo">Stereo</button>
+    </div></fieldset>
+  </div>
+  <p class="hint" id="hint"></p>
+</main>
+
+<script>
+const $=id=>document.getElementById(id), v=$('v');
+let cur=null, want=0, settled=false, tries=0, view='', lastTick=0, stuck=0, hold=0, note='', t0=0, gone=0;
+const post=(p,d={})=>fetch('/api/'+p,{method:'POST',headers:{'Content-Type':'application/json','X-Stremio-AirPlay':'1'},body:JSON.stringify(d)}).then(r=>r.json()).catch(()=>({}));
+const clock=s=>{s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?`${h} h ${m} min`:`${m||1} min`};
+const wireless=()=>!!v.webkitCurrentPlaybackTargetIsWireless;
+const LANG={eng:'English',hin:'Hindi',rus:'Russian',tam:'Tamil',tel:'Telugu',spa:'Spanish',fre:'French',fra:'French',ger:'German',deu:'German',ita:'Italian',jpn:'Japanese',kor:'Korean',chi:'Chinese',zho:'Chinese',por:'Portuguese',ukr:'Ukrainian',pol:'Polish',mal:'Malayalam',kan:'Kannada',ben:'Bengali',mar:'Marathi',pan:'Punjabi',ara:'Arabic',tur:'Turkish'};
+
+function show(name){if(view===name)return;view=name;for(const k of['home','wait','watch'])$(k).hidden=k!==name;if(name==='home')$('link').focus();if(name==='wait')t0=Date.now()}
+function bad(t){$('bad').textContent=t||'';$('bad').hidden=!t}
+
+// ---- start
+async function open(d){bad('');const r=await post('open',d);if(r.error){bad(r.error);return}$('link').value='';label();$('step').textContent='Opening the link';show('wait');poll()}
+const label=()=>$('go').textContent=$('link').value.trim()?'Open':'Paste and open';
+$('link').oninput=label;
+$('f').onsubmit=async e=>{e.preventDefault();let t=$('link').value.trim();
+  if(!t){try{const h=window.webkit&&webkit.messageHandlers&&webkit.messageHandlers.paste;t=((h?await h.postMessage(''):await navigator.clipboard.readText())||'').trim()}catch{bad('The clipboard couldn’t be read. Click the box and press ⌘V instead.');$('link').focus();return}}
+  if(!t){bad('The clipboard is empty. Copy the stream link in Stremio first.');return}
+  open({link:t})};
+addEventListener('paste',e=>{if(view!=='home')return;const t=(e.clipboardData.getData('text')||'').trim();if(/^(https?|magnet|stremio):/.test(t)){e.preventDefault();open({link:t})}});
+let shelfKey='';
+function shelf(list){const k=JSON.stringify(list);if(k===shelfKey)return;shelfKey=k;$('shelf').hidden=!list.length;
+  $('cards').replaceChildren(...list.map(m=>{const c=document.createElement('div');c.className='card';
+    c.innerHTML='<button class="open"><div class="still"><div class="bar"><i></i></div></div><div class="name"></div><small></small></button><button class="x">×</button>';
+    if(m.still)c.querySelector('.still').style.backgroundImage=`url(/still/${m.key}.jpg?${m.still})`;
+    c.querySelector('.bar').hidden=!m.t;c.querySelector('i').style.width=Math.min(100,m.t/m.duration*100)+'%';
+    c.querySelector('.name').textContent=m.title;c.querySelector('small').textContent=m.t?clock(m.duration-m.t)+' left':clock(m.duration);
+    c.querySelector('.open').onclick=()=>open({key:m.key});
+    const x=c.querySelector('.x');x.setAttribute('aria-label','Remove '+m.title);x.onclick=async()=>{await post('forget',{key:m.key});poll()};return c}))}
+$('cancel').onclick=$('back').onclick=async()=>{save();unload();await post('leave');show('home');poll()};
+
+// ---- watching
+function unload(){cur=null;settled=false;v.pause();v.removeAttribute('src');v.load()}
+function lock(on){$('cast').disabled=on;if(on)v.setAttribute('x-webkit-wireless-video-playback-disabled','');else{v.removeAttribute('x-webkit-wireless-video-playback-disabled');v.setAttribute('x-webkit-airplay','allow')}}
+function load(){settled=false;stuck=0;if(!wireless())lock(true);
+  v.src=`${cur.base}${cur.sound}-${cur.track}/${cur.way==='master'?`master-${cur.caption}`:'index'}.m3u8?${Date.now()}`;v.load()}
+// captions switch in place, so the TV stays connected
+function captions(){if(!cur||cur.way==='plain')return;const on=cur.captions.filter(c=>c.ready),tt=[...v.textTracks].filter(t=>t.kind==='subtitles'||t.kind==='captions'),w=on.find(c=>c.n===cur.caption);
+  let hit=w&&(tt.find(t=>t.label===w.label)||(tt.length===on.length?tt[on.indexOf(w)]:null));for(const t of tt){const m=t===hit?'showing':'disabled';if(t.mode!==m)t.mode=m}}
+v.textTracks.addEventListener('addtrack',()=>setTimeout(captions,0));
+function capmenu(){const on=cur.captions.filter(c=>c.ready),o=(t,n)=>{const e=document.createElement('option');e.value=n;e.textContent=t;e.selected=n===cur.caption;return e};
+  $('cap').disabled=!on.length;$('cap').replaceChildren(...(on.length?[o('Off',-1),...on.map(c=>o(c.label,c.n))]:[o(cur.captions.length?'Only picture captions, can’t be sent':'None in this file',-1)]))}
+$('cap').onchange=async e=>{cur.caption=+e.target.value;await post('caption',{key:cur.key,caption:cur.caption});if(cur.way==='plain'&&cur.caption>=0){const was=wireless();save();want=v.currentTime||want;cur.way='master';load();if(was)note='Press AirPlay again to go back to the TV.'}else captions()};
+async function refused(){save();cur.way='plain';cur.caption=-1;capmenu();load();await post('refused');note='The TV didn’t start with captions, so I turned them off. Press AirPlay again, or pick captions to retry.'}
+function start(m){cur=m;want=m.t||0;tries=0;note='';$('title').textContent=m.title;document.title=m.title;
+  const a=m.audio[m.track];
+  $('facts').textContent=[[m.res,m.range].filter(Boolean).join(' '),clock(m.duration),m.copy?'original picture, not re-compressed':`picture converted (Apple TV can’t play ${m.vname} from this file)`].join(' · ');
+  $('langs').hidden=m.audio.length<2;
+  $('lang').replaceChildren(...m.audio.map(x=>{const o=document.createElement('option');o.value=x.n;const l=LANG[x.lang]||x.lang||'Track '+(x.n+1);o.textContent=[l,x.name,x.title&&x.title!==l?x.title:''].filter(Boolean).join(' – ');o.selected=x.n===m.track;return o}));
+  $('sounds').hidden=!m.audio.length;sound();capmenu();load()}
+function sound(){const a=cur.audio[cur.track];if(!a)return $('hint').textContent='';
+  const s=cur.sound==='original'&&!a.original?(a.channels>2?'surround':'stereo'):cur.sound;
+  document.querySelectorAll('[data-s]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.s===s);b.hidden=(b.dataset.s==='original'&&!a.original)||(b.dataset.s==='surround'&&a.channels<=2)});
+  $('hint').textContent=s==='original'?`${a.name}, untouched. If the TV has a picture but no sound, try Stereo.`:a.original?'The sound is converted; the picture stays the same.':`Apple TV can’t play ${a.name}, so the sound is converted. The picture stays the same.`}
+async function change(track,snd){save();want=v.currentTime||want;const was=wireless();cur.track=track;cur.sound=snd;await post('choose',{key:cur.key,track,sound:snd});sound();load();if(was)note='Press AirPlay again to go back to the TV.'}
+$('lang').onchange=e=>change(+e.target.value,cur.sound);
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{if(b.getAttribute('aria-pressed')!=='true')change(cur.track,b.dataset.s)});
+
+function ready(){settled=true;lock(false)}
+v.addEventListener('loadedmetadata',()=>{captions();if(want>5&&want<v.duration-20)v.currentTime=want;else ready()});
+v.addEventListener('seeked',()=>{if(!settled)ready()});
+v.addEventListener('error',()=>{if(!cur||!v.error)return;post('note',{text:'video error '+v.error.code+' '+v.error.message});if(++tries===2&&cur.way==='master'){cur.way='plain';$('hint').textContent='Captions couldn’t be shown for this movie.'}if(tries<=4)setTimeout(()=>cur&&load(),1500*tries);else note='This video stopped working. Go back and open it again with a fresh link.'});
+v.addEventListener('webkitcurrentplaybacktargetiswirelesschanged',()=>{const keep=want;hold=Date.now()+5000;stuck=0;if(wireless())note='';post('note',{text:'on tv: '+wireless()+' at '+Math.round(keep)});
+  setTimeout(()=>{captions();if(cur&&keep>30&&v.currentTime<5)v.currentTime=keep},2000)});
+$('cast').onclick=()=>{v.play().catch(()=>{});if(v.webkitShowPlaybackTargetPicker)v.webkitShowPlaybackTargetPicker();else note='AirPlay only works in the Stremio AirPlay app or Safari.'};
+function save(){if(cur&&settled&&v.currentTime>5&&Date.now()>hold){want=v.currentTime;post('progress',{key:cur.key,t:want,playing:!v.paused})}}
+addEventListener('pagehide',()=>{if(cur&&settled&&want>5)fetch('/api/progress',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','X-Stremio-AirPlay':'1'},body:JSON.stringify({key:cur.key,t:want,playing:false})})});
+setInterval(()=>{if(!cur)return;
+  const w=wireless(),t=v.currentTime,moving=Math.abs(t-lastTick)>.2;lastTick=t;
+  if(settled&&Date.now()>hold&&t>5)want=t;
+  stuck=settled&&!v.paused&&!moving?stuck+1:0;
+  let s=note;
+  if(!s)s=cur.trouble?cur.trouble:!settled?'Loading…':stuck>25&&w?'The TV isn’t playing this. Try Stereo, or press AirPlay again.':stuck>4?'Loading…':w?(v.paused?'Paused on Apple TV':'Playing on Apple TV'):v.paused?'Ready':'Playing on this Mac';
+  $('status').textContent=s;$('status').classList.toggle('on',w&&!note)},1000);
+setInterval(save,5000);
+
+// ---- keeping in step with the app
+let busy=false;
+async function poll(){if(busy)return;busy=true;try{
+  const s=await(await fetch('/api/state',{cache:'no-store'})).json();gone=0;
+  if(s.step){show('wait');$('step').textContent=s.step;$('long').hidden=Date.now()-t0<9000;$('long').textContent=s.waiting?'It’s turning away connections right now. I’ll keep trying and start the movie by myself.':'Big 4K files can take up to a minute.'}
+  else if(s.movie){if(!cur||cur.key!==s.movie.key||cur.base!==s.movie.base){show('watch');start(s.movie)}else{cur.trouble=s.movie.trouble;if(s.movie.refused&&cur.way==='master'&&wireless())refused()}}
+  else{if(cur)unload();show('home');document.title='Stremio AirPlay';if(s.error)bad(s.error);shelf(s.library)}
+ }catch{if(++gone>2){note='The app was closed. Open Stremio AirPlay again.';if(view!=='watch'){show('home');bad(note)}}}busy=false}
+setInterval(()=>poll(),1500);poll();
+</script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+1
+00:00:00,500 --> 00:00:03,800
+<i>Русский line 1</i>
+A & B <font color="red">end</font>
+
+2
+00:00:04,500 --> 00:00:07,800
+<i>Русский line 2</i>
+A & B <font color="red">end</font>
+
+3
+00:00:08,500 --> 00:00:11,800
+<i>Русский line 3</i>
+A & B <font color="red">end</font>
+
+4
+00:00:12,500 --> 00:00:15,800
+<i>Русский line 4</i>
+A & B <font color="red">end</font>
+
+5
+00:00:16,500 --> 00:00:19,800
+{\an8}<i>Русский line 5</i>
+A & B <font color="red">end</font>
+
+6
+00:00:20,500 --> 00:00:23,800
+<i>Русский line 6</i>
+A & B <font color="red">end</font>
+
+7
+00:00:24,500 --> 00:00:27,800
+<i>Русский line 7</i>
+A & B <font color="red">end</font>
+
+8
+00:00:28,500 --> 00:00:31,800
+<i>Русский line 8</i>
+A & B <font color="red">end</font>
+
+9
+00:00:32,500 --> 00:00:35,800
+<i>Русский line 9</i>
+A & B <font color="red">end</font>
+
+10
+00:00:36,500 --> 00:00:39,800
+{\an8}<i>Русский line 10</i>
+A & B <font color="red">end</font>
+
+11
+00:00:40,500 --> 00:00:43,800
+<i>Русский line 11</i>
+A & B <font color="red">end</font>
+
+12
+00:00:44,500 --> 00:00:47,800
+<i>Русский line 12</i>
+A & B <font color="red">end</font>
+
+13
+00:00:48,500 --> 00:00:51,800
+<i>Русский line 13</i>
+A & B <font color="red">end</font>
+
+14
+00:00:52,500 --> 00:00:55,800
+<i>Русский line 14</i>
+A & B <font color="red">end</font>

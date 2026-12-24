@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+*.pyc
+*.iconset/
+tests/clips/
+tests/out/
+# These can hold stream links, which can contain a private account key
+library.json
+log.txt
+*.link

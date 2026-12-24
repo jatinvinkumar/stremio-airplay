@@ -1,0 +1,94 @@
+1
+00:00:00,500 --> 00:00:02,800
+<i>(door slams) SDH line 1</i>
+A & B <font color="red">end</font>
+
+2
+00:00:03,500 --> 00:00:05,800
+<i>(door slams) SDH line 2</i>
+A & B <font color="red">end</font>
+
+3
+00:00:06,500 --> 00:00:08,800
+<i>(door slams) SDH line 3</i>
+A & B <font color="red">end</font>
+
+4
+00:00:09,500 --> 00:00:11,800
+<i>(door slams) SDH line 4</i>
+A & B <font color="red">end</font>
+
+5
+00:00:12,500 --> 00:00:14,800
+{\an8}<i>(door slams) SDH line 5</i>
+A & B <font color="red">end</font>
+
+6
+00:00:15,500 --> 00:00:17,800
+<i>(door slams) SDH line 6</i>
+A & B <font color="red">end</font>
+
+7
+00:00:18,500 --> 00:00:20,800
+<i>(door slams) SDH line 7</i>
+A & B <font color="red">end</font>
+
+8
+00:00:21,500 --> 00:00:23,800
+<i>(door slams) SDH line 8</i>
+A & B <font color="red">end</font>
+
+9
+00:00:24,500 --> 00:00:26,800
+<i>(door slams) SDH line 9</i>
+A & B <font color="red">end</font>
+
+10
+00:00:27,500 --> 00:00:29,800
+{\an8}<i>(door slams) SDH line 10</i>
+A & B <font color="red">end</font>
+
+11
+00:00:30,500 --> 00:00:32,800
+<i>(door slams) SDH line 11</i>
+A & B <font color="red">end</font>
+
+12
+00:00:33,500 --> 00:00:35,800
+<i>(door slams) SDH line 12</i>
+A & B <font color="red">end</font>
+
+13
+00:00:36,500 --> 00:00:38,800
+<i>(door slams) SDH line 13</i>
+A & B <font color="red">end</font>
+
+14
+00:00:39,500 --> 00:00:41,800
+<i>(door slams) SDH line 14</i>
+A & B <font color="red">end</font>
+
+15
+00:00:42,500 --> 00:00:44,800
+{\an8}<i>(door slams) SDH line 15</i>
+A & B <font color="red">end</font>
+
+16
+00:00:45,500 --> 00:00:47,800
+<i>(door slams) SDH line 16</i>
+A & B <font color="red">end</font>
+
+17
+00:00:48,500 --> 00:00:50,800
+<i>(door slams) SDH line 17</i>
+A & B <font color="red">end</font>
+
+18
+00:00:51,500 --> 00:00:53,800
+<i>(door slams) SDH line 18</i>
+A & B <font color="red">end</font>
+
+19
+00:00:54,500 --> 00:00:56,800
+<i>(door slams) SDH line 19</i>
+A & B <font color="red">end</font>
